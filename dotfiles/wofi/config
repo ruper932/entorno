@@ -1,0 +1,14 @@
+show=drun
+mode=normal
+location=center
+width=560
+height=460
+prompt=Buscar aplicaciones…
+filter_rate=100
+allow_markup=true
+no_actions=true
+insensitive=true
+allow_images=true
+image_size=28
+hide_scroll=true
+gtk_dark=true

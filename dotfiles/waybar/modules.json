@@ -1,0 +1,206 @@
+{
+  "custom/os": {
+    "format": "󰣇",
+    "tooltip": true,
+    "tooltip-format": "Lanzador de aplicaciones",
+    "on-click": "pkill wofi || wofi --show drun"
+  },
+  "hyprland/workspaces": {
+    "disable-scroll": false,
+    "all-outputs": true,
+    "on-click": "activate",
+    "on-scroll-up": "hyprctl dispatch workspace e-1",
+    "on-scroll-down": "hyprctl dispatch workspace e+1",
+    "format": "{id}",
+    "persistent-workspaces": {
+      "*": 5
+    }
+  },
+  "hyprland/window": {
+    "format": "{class}",
+    "max-length": 32,
+    "separate-outputs": true,
+    "rewrite": {
+      "": "Escritorio"
+    }
+  },
+  "clock": {
+    "format": "{:%H:%M  ·  %a %e %b}",
+    "tooltip": false,
+    "on-click": "~/.config/waybar/scripts/calendar.py"
+  },
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  },
+  "group/system": {
+    "orientation": "horizontal",
+    "modules": [
+      "cpu",
+      "memory",
+      "temperature"
+    ]
+  },
+  "cpu": {
+    "interval": 3,
+    "format": "󰍛 {usage}%",
+    "on-click": "kitty -e btop"
+  },
+  "memory": {
+    "interval": 5,
+    "format": "󰘚 {percentage}%",
+    "tooltip-format": "RAM: {used:0.1f} / {total:0.1f} GiB",
+    "on-click": "kitty -e btop"
+  },
+  "temperature": {
+    "interval": 5,
+    "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+    "input-filename": "temp1_input",
+    "critical-threshold": 90,
+    "format": "󰔏 {temperatureC}°",
+    "tooltip-format": "CPU (Tctl): {temperatureC}°C"
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "󰈈",
+      "deactivated": "󰈉"
+    },
+    "tooltip-format-activated": "Pantalla siempre encendida (activo)",
+    "tooltip-format-deactivated": "La pantalla se apaga por inactividad"
+  },
+  "custom/power-profile": {
+    "exec": "~/.config/waybar/scripts/power-mode-status.sh",
+    "return-type": "json",
+    "interval": 30,
+    "signal": 9,
+    "format": "{}",
+    "on-click": "~/.config/waybar/scripts/energy-panel.py",
+    "tooltip": true
+  },
+  "group/status": {
+    "orientation": "horizontal",
+    "modules": [
+      "pulseaudio",
+      "backlight",
+      "custom/bluetooth",
+      "battery"
+    ]
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟",
+    "format-bluetooth": "󰂰 {volume}%",
+    "format-icons": {
+      "headphone": "󰋋",
+      "default": [
+        "󰕿",
+        "󰖀",
+        "󰕾"
+      ]
+    },
+    "scroll-step": 5,
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+  "backlight": {
+    "format": "{icon} {percent}%",
+    "format-icons": [
+      "󰃞",
+      "󰃟",
+      "󰃠"
+    ],
+    "on-scroll-up": "brightnessctl set 5%+",
+    "on-scroll-down": "brightnessctl set 5%-"
+  },
+  "group/net": {
+    "orientation": "horizontal",
+    "modules": [
+      "network",
+      "network#eth",
+      "custom/vpn",
+      "custom/tailscale"
+    ]
+  },
+  "network": {
+    "interface": "wl*",
+    "format-wifi": "{icon}  {essid}  ·  {ipaddr}",
+    "format-linked": "󰤫  {essid} (sin IP)",
+    "format-disconnected": "󰖪",
+    "format-disabled": "󰖪",
+    "format-icons": [
+      "󰤟",
+      "󰤢",
+      "󰤥",
+      "󰤨"
+    ],
+    "tooltip-format-wifi": "{essid} · señal {signalStrength}% · {frequency} GHz\nIP {ipaddr}/{cidr} · puerta {gwaddr}\n⇣ {bandwidthDownBits}   ⇡ {bandwidthUpBits}",
+    "tooltip-format-disconnected": "Wi-Fi sin conexión",
+    "tooltip-format-disabled": "Wi-Fi apagado",
+    "on-click": "~/.config/waybar/scripts/wifi-panel.py",
+    "on-click-right": "sh -c 'ip -4 route get 1.1.1.1 | grep -oP \"src \\K\\S+\" | wl-copy && notify-send \"IP copiada\"'",
+    "max-length": 48
+  },
+  "network#eth": {
+    "interface": "en*",
+    "format-ethernet": "󰈀  {ipaddr}",
+    "format-linked": "",
+    "format-disconnected": "",
+    "format-disabled": "",
+    "tooltip-format-ethernet": "Cable · {ifname}\nIP {ipaddr}/{cidr} · puerta {gwaddr}\n⇣ {bandwidthDownBits}   ⇡ {bandwidthUpBits}",
+    "on-click": "~/.config/waybar/scripts/wifi-panel.py",
+    "on-click-right": "sh -c 'ip -4 route get 1.1.1.1 | grep -oP \"src \\K\\S+\" | wl-copy && notify-send \"IP copiada\"'"
+  },
+  "custom/bluetooth": {
+    "exec": "~/.config/waybar/scripts/bluetooth-status.sh",
+    "return-type": "json",
+    "format": "{}",
+    "interval": 5,
+    "signal": 8,
+    "on-click": "~/.config/waybar/scripts/bluetooth-panel.py",
+    "on-click-right": "~/.config/waybar/scripts/bluetooth-toggle.sh"
+  },
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
+    "format-icons": [
+      "󰁺",
+      "󰁼",
+      "󰁾",
+      "󰂀",
+      "󰁹"
+    ],
+    "tooltip-format": "{timeTo} · {power:.1f} W"
+  },
+  "custom/tools": {
+    "format": "󰒓",
+    "tooltip-format": "Herramientas",
+    "on-click": "~/.config/waybar/scripts/tools-panel.py"
+  },
+  "custom/session": {
+    "format": "󰐥",
+    "tooltip-format": "Sesión",
+    "on-click": "~/.config/waybar/scripts/session-panel.py"
+  },
+  "custom/vpn": {
+    "exec": "~/.config/waybar/scripts/vpn.sh",
+    "return-type": "json",
+    "format": "{}",
+    "interval": 10,
+    "signal": 11,
+    "on-click": "~/.config/waybar/scripts/vpn-panel.py"
+  },
+  "custom/tailscale": {
+    "exec": "~/.config/waybar/scripts/tailscale.sh",
+    "return-type": "json",
+    "format": "{}",
+    "interval": 10,
+    "signal": 10,
+    "on-click": "~/.config/waybar/scripts/tailscale-panel.py"
+  }
+}

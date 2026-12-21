@@ -1,0 +1,15 @@
+// -*- mode: jsonc -*-
+{
+    "layer": "top",
+    "spacing": 6,
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+
+    // position.json es un enlace a layout-top.json o layout-left.json
+    // (lo cambia scripts/bar-position.sh). El primer include tiene prioridad.
+    "include": [
+        "~/.config/waybar/position.json",
+        "~/.config/waybar/modules.json"
+    ]
+}

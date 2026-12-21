@@ -1,0 +1,74 @@
+/* Wofi — mismo tema pastel y plano que waybar (ver waybar/theme.css) */
+@define-color card     #22212c;
+@define-color high     #2e2c3a;
+@define-color highest  #3a3848;
+@define-color outline  #4a4759;
+@define-color text     #ece8f4;
+@define-color subtext  #bdb8cc;
+@define-color lilac    #cbb8ff;
+
+* {
+    font-family: "Ubuntu Nerd Font Propo", "Ubuntu Nerd Font", sans-serif;
+    font-size: 14px;
+    color: @text;
+    outline: none;
+}
+
+/* La ventana es transparente: la tarjeta (#outer-box) dibuja fondo y esquinas */
+window {
+    background-color: transparent;
+    border: none;
+}
+
+#outer-box {
+    padding: 14px;
+    background-color: @card;
+    border: 1px solid alpha(@outline, 0.8);
+    border-radius: 12px;
+}
+
+/* ── Buscador ─────────────────────────────────────── */
+#input {
+    margin: 0 0 10px 0;
+    padding: 10px 14px;
+    min-height: 0;
+    border: none;
+    border-radius: 8px;
+    background-color: @high;
+    color: @text;
+    caret-color: @lilac;
+    box-shadow: none;
+    font-size: 15px;
+}
+#input:focus { box-shadow: inset 0 -2px @lilac; }
+#input image { color: @subtext; margin-right: 8px; }
+#input image.right { margin: 0 0 0 8px; }   /* botón de borrar */
+
+/* ── Lista ────────────────────────────────────────── */
+#inner-box, #scroll { background-color: transparent; border: none; margin: 0; padding: 0; }
+#scroll scrollbar { opacity: 0; min-width: 0; }
+
+#entry {
+    min-height: 40px;
+    margin: 1px 0;
+    padding: 0 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    transition: background-color 100ms ease;
+}
+#entry:hover { background-color: alpha(@highest, 0.6); }
+
+#entry image { margin-right: 12px; }
+#text        { margin: 0; color: @text; }
+
+/* Seleccionado: tinte lila + barra de acento a la izquierda */
+#entry:selected {
+    background-color: alpha(@lilac, 0.14);
+    box-shadow: inset 3px 0 @lilac;
+    border: none;
+}
+#entry:selected #text { color: @lilac; font-weight: 600; }
+
+#entry arrow { color: @subtext; }
+#entry:drop(active) { background-color: alpha(@lilac, 0.25); }

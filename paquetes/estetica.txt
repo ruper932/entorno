@@ -1,0 +1,63 @@
+# Escritorio Hyprland y lo necesario para que se vea igual
+hyprland
+hyprlock
+hypridle
+hyprsunset
+hyprpaper
+hyprshot
+xdg-desktop-portal-hyprland
+uwsm
+qt5-wayland
+qt6-wayland
+waybar
+wofi
+kitty
+swaync
+swaybg
+awww
+grim
+slurp
+wl-clipboard
+libnotify
+playerctl
+brightnessctl
+power-profiles-daemon
+pavucontrol
+network-manager-applet
+bluez
+bluez-utils
+pipewire
+pipewire-alsa
+pipewire-pulse
+pipewire-jack
+wireplumber
+# Paneles flotantes de waybar (Python + GTK)
+python-gobject
+gtk3
+gtk-layer-shell
+python-dbus
+jq
+curl
+# Fuentes
+ttf-ubuntu-nerd
+noto-fonts
+noto-fonts-emoji
+ttf-dejavu
+ttf-liberation
+ttf-hack
+# Tema GTK/Qt Breeze oscuro, iconos y cursor
+breeze
+breeze-gtk
+breeze-icons
+nautilus
+# Pantalla de inicio de sesión (tema sugar-candy)
+sddm
+qt5-graphicaleffects
+qt5-quickcontrols2
+qt5-svg
+# Terminal
+zsh
+eza
+btop
+fastfetch
+git

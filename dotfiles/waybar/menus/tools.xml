@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkMenu" id="menu">
+    <child><object class="GtkMenuItem" id="shot-region"><property name="label">󰩭   Captura de región</property></object></child>
+    <child><object class="GtkMenuItem" id="shot-window"><property name="label">󰖯   Captura de ventana</property></object></child>
+    <child><object class="GtkMenuItem" id="shot-screen"><property name="label">󰹑   Captura de pantalla</property></object></child>
+    <child><object class="GtkSeparatorMenuItem" id="sep3"/></child>
+    <child><object class="GtkMenuItem" id="speedtest"><property name="label">󰓅   Prueba de velocidad</property></object></child>
+    <child><object class="GtkMenuItem" id="netedit"><property name="label">󰛳   Conexiones de red</property></object></child>
+    <child><object class="GtkSeparatorMenuItem" id="sep6"/></child>
+    <child><object class="GtkMenuItem" id="btop"><property name="label">󰍛   Monitor del sistema</property></object></child>
+    <child><object class="GtkMenuItem" id="audio"><property name="label">󰕾   Mezclador de audio</property></object></child>
+    <child><object class="GtkMenuItem" id="notifications"><property name="label">󰂚   Notificaciones</property></object></child>
+    <child><object class="GtkSeparatorMenuItem" id="sep10"/></child>
+    <child><object class="GtkMenuItem" id="reload"><property name="label">󰑓   Recargar barra</property></object></child>
+  </object>
+</interface>

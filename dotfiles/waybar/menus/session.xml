@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkMenu" id="menu">
+    <child><object class="GtkMenuItem" id="lock"><property name="label">󰌾   Bloquear</property></object></child>
+    <child><object class="GtkMenuItem" id="suspend"><property name="label">󰤄   Suspender</property></object></child>
+    <child><object class="GtkMenuItem" id="hibernate"><property name="label">󰒲   Hibernar</property></object></child>
+    <child><object class="GtkMenuItem" id="logout"><property name="label">󰍃   Cerrar sesión</property></object></child>
+    <child><object class="GtkSeparatorMenuItem" id="sep3"/></child>
+    <child><object class="GtkMenuItem" id="reboot"><property name="label">󰜉   Reiniciar</property></object></child>
+    <child><object class="GtkMenuItem" id="poweroff"><property name="label">󰐥   Apagar</property></object></child>
+  </object>
+</interface>

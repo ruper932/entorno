@@ -1,0 +1,241 @@
+@import "theme.css";
+
+* {
+    font-family: "Ubuntu Nerd Font Propo", "Ubuntu Nerd Font", sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    min-height: 0;
+    border: none;
+}
+
+window#waybar {
+    background: alpha(@surface, 0.94);
+    color: @on_surface;
+}
+
+tooltip {
+    background: @surface_container;
+    border: 1px solid alpha(@outline, 0.6);
+    border-radius: 6px;
+}
+tooltip label { color: @on_surface; padding: 4px 6px; }
+
+/* ── Módulos planos: sin pastilla de fondo, solo resaltado al pasar ── */
+#custom-os,
+#workspaces,
+#window,
+#clock,
+#tray,
+#system,
+#idle_inhibitor,
+#custom-power-profile,
+#net,
+#status,
+#custom-tools,
+#custom-session {
+    background: transparent;
+    border-radius: 6px;
+    margin: 6px 0;
+    padding: 0 12px;
+    transition: background 200ms ease;
+}
+
+.modules-left  { margin-left: 8px; }
+.modules-right { margin-right: 8px; }
+
+window#waybar.empty #window { background: transparent; }
+
+/* ── Logo / lanzador ─────────────────────────────── */
+#custom-os {
+    font-size: 18px;
+    color: @lilac;
+    padding: 0 13px 0 11px;
+}
+#custom-os:hover { background: alpha(@lilac, 0.18); }
+
+/* ── Workspaces ──────────────────────────────────── */
+#workspaces { padding: 0 4px; }
+#workspaces button {
+    min-width: 22px;
+    padding: 0 4px;
+    margin: 6px 1px;
+    border-radius: 0;
+    color: alpha(@on_surface_variant, 0.35);   /* vacío */
+    background: transparent;
+    box-shadow: none;
+    text-shadow: none;
+    transition: all 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+/* Con ventanas abiertas (no activo): solo texto rosa */
+#workspaces button:not(.empty) {
+    color: @pink;
+    font-weight: 700;
+}
+/* Activo: texto lila + línea inferior (sin pastilla) */
+#workspaces button.active {
+    min-width: 28px;
+    background: transparent;
+    color: @lilac;
+    box-shadow: inset 0 -2px @lilac;
+    font-weight: 700;
+}
+#workspaces button:hover {
+    background: transparent;
+    color: @on_surface;
+    box-shadow: inset 0 -2px alpha(@on_surface_variant, 0.4);
+}
+#workspaces button.active:hover { color: @lilac; box-shadow: inset 0 -2px @lilac; }
+#workspaces button.urgent { background: transparent; color: @coral; box-shadow: inset 0 -2px @coral; }
+
+#window { color: @on_surface_variant; }
+
+/* ── Reloj ───────────────────────────────────────── */
+#clock {
+    color: @pink;
+    font-weight: 700;
+    padding: 0 18px;
+}
+#clock:hover { background: alpha(@pink, 0.16); }
+
+/* ── Grupos ──────────────────────────────────────── */
+#system, #status { padding: 0 6px; }
+
+#cpu, #memory, #temperature,
+#pulseaudio, #backlight, #custom-bluetooth, #battery {
+    padding: 0 8px;
+    margin: 6px 0;
+    border-radius: 6px;
+}
+
+#cpu         { color: @periwinkle; }
+#memory      { color: @mint; }
+#temperature { color: @peach; }
+#temperature.critical { color: @coral; }
+#cpu:hover         { background: alpha(@periwinkle, 0.18); }
+#memory:hover      { background: alpha(@mint, 0.18); }
+#temperature:hover { background: alpha(@peach, 0.18); }
+
+#pulseaudio       { color: @lilac; }
+#pulseaudio.muted { color: alpha(@on_surface_variant, 0.5); }
+#backlight        { color: @butter; }
+#pulseaudio:hover { background: alpha(@lilac, 0.18); }
+#backlight:hover  { background: alpha(@butter, 0.18); }
+
+/* ── Wi-Fi: red + IP ─────────────────────────────── */
+#net                  { padding: 0 6px; }
+#network              { color: @sky; padding: 0 8px; margin: 6px 0; border-radius: 6px; }
+#network:hover        { background: alpha(@sky, 0.18); }
+#network.disconnected { color: @coral; }
+
+/* ── Bluetooth ───────────────────────────────────── */
+#custom-bluetooth             { color: @periwinkle; }
+#custom-bluetooth.connected   { color: @periwinkle; font-weight: 700; }
+#custom-bluetooth.off         { color: alpha(@on_surface_variant, 0.5); }
+#custom-bluetooth.unavailable { color: @coral; }
+#custom-bluetooth:hover       { background: alpha(@periwinkle, 0.18); }
+
+/* ── Batería ─────────────────────────────────────── */
+#battery                            { color: @mint; }
+#battery:hover                      { background: alpha(@mint, 0.18); }
+#battery.warning:not(.charging)     { color: @butter; }
+#battery.critical:not(.charging)    { background: alpha(@coral, 0.22); color: @coral; font-weight: 700; }
+
+/* ── Ojito: inhibir apagado de pantalla ─────────── */
+#idle_inhibitor           { font-size: 16px; color: alpha(@on_surface_variant, 0.6); padding: 0 14px; }
+#idle_inhibitor:hover     { background: @surface_high; }
+#idle_inhibitor.activated { color: @butter; }
+
+/* ── Modo de energía ─────────────────────────────── */
+#custom-power-profile             { font-size: 15px; padding: 0 14px; }
+#custom-power-profile:hover       { background: @surface_high; }
+#custom-power-profile.power-saver { color: @mint; }
+#custom-power-profile.balanced    { color: @sky; }
+#custom-power-profile.performance { color: @peach; }
+
+/* ── Herramientas / sesión ───────────────────────── */
+#custom-tools         { font-size: 16px; color: @periwinkle; padding: 0 14px; }
+#custom-tools:hover   { background: alpha(@periwinkle, 0.18); }
+#custom-session       { font-size: 15px; color: @coral; padding: 0 14px 0 13px; }
+#custom-session:hover { background: alpha(@coral, 0.20); }
+
+#tray { padding: 0 10px; }
+
+/* ── VPN / Tailscale (dentro del grupo de red) ───── */
+/* mismo patrón que audio/brillo/batería: icono + texto, color pastel, hover suave */
+#custom-vpn, #custom-tailscale { padding: 0 8px; margin: 6px 0; border-radius: 6px; }
+#custom-vpn                    { color: @mint; }
+#custom-tailscale              { color: @periwinkle; }
+#custom-vpn.off, #custom-tailscale.off { color: alpha(@on_surface_variant, 0.5); }
+#custom-tailscale.warn         { color: @butter; }
+#custom-tailscale.unavailable  { color: @coral; }
+#custom-vpn:hover              { background: alpha(@mint, 0.18); }
+#custom-tailscale:hover        { background: alpha(@periwinkle, 0.18); }
+#tray > .needs-attention { background: alpha(@coral, 0.3); border-radius: 6px; }
+
+/* ── Menús desplegables (GTK) ────────────────────── */
+menu {
+    background: @surface_container;
+    border: 1px solid alpha(@outline, 0.7);
+    border-radius: 10px;
+    padding: 5px;
+}
+menu menuitem {
+    color: @on_surface;
+    padding: 7px 12px;
+    border-radius: 6px;
+    min-width: 200px;
+    transition: background 120ms ease;
+}
+menu menuitem label               { color: @on_surface; }
+menu menuitem:hover               { background: alpha(@lilac, 0.12); }
+menu menuitem:hover label         { color: @lilac; }
+menu menuitem:disabled label      { color: alpha(@on_surface_variant, 0.45); }
+menu menuitem arrow,
+menu menuitem check,
+menu menuitem radio               { color: @on_surface_variant; min-width: 14px; min-height: 14px; }
+menu menuitem:hover arrow         { color: @lilac; }
+menu separator {
+    background: alpha(@outline, 0.6);
+    min-height: 1px;
+    margin: 5px 10px;
+}
+
+/* ── Barra lateral (layout-left.json) ──────────────── */
+window#waybar.left .modules-left  { margin: 10px 0 0 0; }
+window#waybar.left .modules-right { margin: 0 0 10px 0; }
+window#waybar.left #custom-os,
+window#waybar.left #workspaces,
+window#waybar.left #clock,
+window#waybar.left #tray,
+window#waybar.left #system,
+window#waybar.left #idle_inhibitor,
+window#waybar.left #custom-power-profile,
+window#waybar.left #net,
+window#waybar.left #status,
+window#waybar.left #custom-tools,
+window#waybar.left #custom-session { margin: 0 6px; padding: 6px 0; }
+window#waybar.left #cpu,
+window#waybar.left #memory,
+window#waybar.left #temperature,
+window#waybar.left #pulseaudio,
+window#waybar.left #backlight,
+window#waybar.left #custom-bluetooth,
+window#waybar.left #battery,
+window#waybar.left #network,
+window#waybar.left #custom-vpn,
+window#waybar.left #custom-tailscale { margin: 0; padding: 4px 0; border-radius: 6px; }
+/* Workspaces en vertical: cuadro tintado (una línea lateral queda suelta del número) */
+window#waybar.left #workspaces button              { margin: 2px 0; padding: 5px 0; min-width: 0; border-radius: 6px; box-shadow: none; }
+window#waybar.left #workspaces button.active       { background: alpha(@lilac, 0.16); }
+window#waybar.left #workspaces button:hover        { background: alpha(@on_surface_variant, 0.10); }
+window#waybar.left #workspaces button.active:hover { background: alpha(@lilac, 0.22); }
+window#waybar.left #workspaces button.urgent       { background: alpha(@coral, 0.20); }
+window#waybar.left #clock { font-size: 14px; padding: 8px 0; }
+/* Los módulos custom no ocupan el ancho en vertical: se fuerza para poder centrarlos (align 0.5) */
+window#waybar.left #custom-os,
+window#waybar.left #custom-power-profile,
+window#waybar.left #custom-tools,
+window#waybar.left #custom-session,
+window#waybar.left #custom-vpn,
+window#waybar.left #custom-tailscale,
+window#waybar.left #custom-bluetooth { min-width: 40px; }

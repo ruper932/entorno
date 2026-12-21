@@ -1,0 +1,55 @@
+{
+  "position": "left",
+  "width": 52,
+
+  "modules-left": [
+    "custom/os",
+    "hyprland/workspaces"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "tray",
+    "group/system",
+    "idle_inhibitor",
+    "custom/power-profile",
+    "group/net",
+    "group/status",
+    "custom/tools",
+    "custom/session"
+  ],
+
+  "group/system": { "orientation": "vertical" },
+  "group/net":    { "orientation": "vertical" },
+  "group/status": { "orientation": "vertical" },
+
+  "clock":       { "format": "{:%H\n%M}", "justify": "center" },
+  "cpu":         { "format": "󰍛\n<span font_size='smaller' alpha='75%'>{usage}%</span>", "justify": "center" },
+  "memory":      { "format": "󰘚\n<span font_size='smaller' alpha='75%'>{percentage}%</span>", "justify": "center" },
+  "temperature": { "format": "󰔏\n<span font_size='smaller' alpha='75%'>{temperatureC}°</span>", "justify": "center" },
+  "network": {
+    "format-wifi": "{icon}",
+    "format-linked": "󰤫"
+  },
+  "network#eth": { "format-ethernet": "󰈀" },
+  "pulseaudio": {
+    "format": "{icon}\n<span font_size='smaller' alpha='75%'>{volume}%</span>",
+    "format-bluetooth": "󰂰\n<span font_size='smaller' alpha='75%'>{volume}%</span>",
+    "justify": "center"
+  },
+  "backlight": { "format": "{icon}\n<span font_size='smaller' alpha='75%'>{percent}%</span>", "justify": "center" },
+  "battery": {
+    "format": "{icon}\n<span font_size='smaller' alpha='75%'>{capacity}%</span>",
+    "format-charging": "󰂄\n<span font_size='smaller' alpha='75%'>{capacity}%</span>",
+    "format-plugged": "󰚥\n<span font_size='smaller' alpha='75%'>{capacity}%</span>",
+    "justify": "center"
+  },
+  "custom/power-profile": { "align": 0.5 },
+  "custom/vpn": { "align": 0.5 },
+  "custom/tailscale": { "align": 0.5 },
+  "custom/bluetooth": { "align": 0.5 },
+  "custom/tools": { "align": 0.5 },
+  "custom/session": { "align": 0.5 },
+  "custom/os": { "align": 0.5 }
+}

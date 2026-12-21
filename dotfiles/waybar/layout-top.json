@@ -1,0 +1,23 @@
+{
+  "position": "top",
+  "height": 40,
+
+  "modules-left": [
+    "custom/os",
+    "hyprland/workspaces",
+    "hyprland/window"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "tray",
+    "group/system",
+    "idle_inhibitor",
+    "custom/power-profile",
+    "group/net",
+    "group/status",
+    "custom/tools",
+    "custom/session"
+  ]
+}

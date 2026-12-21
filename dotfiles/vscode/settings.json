@@ -1,0 +1,10 @@
+{
+    "workbench.colorTheme": "Gruvbox Dark Hard",
+    "workbench.iconTheme": "material-icon-theme",
+    "python.terminal.useEnvFile": true,
+    "idf.hasWalkthroughBeenShown": true,
+    "code-runner.clearPreviousOutput": true,
+    "explorer.confirmDelete": false,
+    "claudeCode.preferredLocation": "panel",
+    "clangd.path": "/home/ruper/.config/Code - OSS/User/globalStorage/llvm-vs-code-extensions.vscode-clangd/install/23.1.0/clangd_23.1.0/bin/clangd"
+}
